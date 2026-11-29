@@ -138,11 +138,19 @@ iex (hire env-setup)          # export mode: collected commands into YOUR shell
 
 ## Documentation
 
+Read by what you want to do:
+
 | Doc | What's inside |
 |---|---|
+| [Tutorial: zero to multi-language](docs/tutorial-getting-started.md) | Ten minutes from install to args, multiple languages, background jobs |
 | [Lua reference](docs/lua.md) | v2 syntax: declaration forms, `task{}`/`req`/`bool`, the `x` API, persistent instances (and their sharp edges), export mode |
-| [Contract](docs/contract.md) | The two `__hire__` verbs, discover JSON, `HIRE_ARGS` shape, runtimes config, full Python/Node/C++ boilerplate |
 | [TOML reference](docs/toml.md) | Pure-static `Taskfile.toml` schema: `cmd`/`cmds`, args, interpolation, `deps`, strictness rules |
+| [Contract](docs/contract.md) | The two `__hire__` verbs, discover JSON, `HIRE_ARGS` shape, runtimes config, full Python/Node/C++ boilerplate |
+| [CLI reference](docs/reference-cli.md) | Every command, flag, exit code, taskfile lookup, config keys |
+| [Multi-language how-to](docs/howto-multi-language.md) | Several languages in one directory: load order, clashes |
+| [Migration how-to](docs/howto-migrate.md) | Coming from just / Make / go-task |
+| [Shell & background how-to](docs/howto-shell-and-background.md) | Persistent shell instances, export mode, background lifecycle |
+| [Design notes](docs/explain-design.md) | Why tasks are real code, why only Lua is embedded, trade-offs |
 | [Example taskfile](testdata/Taskfile.lua) | Runnable sample covering the main forms |
 
 ## From source
@@ -202,7 +210,7 @@ internal/
 ├── argparse/              generic --flag parser, strict schema validation
 ├── shell/                 shell resolution incl. Windows Git Bash detection
 ├── bg/                    registry, detached launcher, procs, watch
-docs/                      lua.md, contract.md, toml.md
+docs/                      taskfile references + tutorial / how-to / reference / explain
 testdata/Taskfile.lua      runnable example
 integration/               end-to-end tests (go test -tags integration)
 .goreleaser.yaml           multi-platform release config

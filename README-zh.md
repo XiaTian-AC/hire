@@ -145,11 +145,19 @@ iex (hire env-setup)          # export 模式：收集的命令进你自己的 s
 
 ## 文档
 
+按你想做的事选：
+
 | 文档 | 内容 |
 |---|---|
+| [教程：从零到多语言任务](docs/tutorial-getting-started.md) | 十分钟从安装走到带参数、多语言、后台任务 |
 | [Lua 参考](docs/lua.md) | v2 语法：声明形式、`task{}`/`req`/`bool`、`x` API、持久实例（及其坑）、export 模式 |
-| [契约](docs/contract.md) | `__hire__` 两动词、discover JSON、`HIRE_ARGS` 形状、runtimes 配置、Python/Node/C++ 样板全文 |
 | [TOML 参考](docs/toml.md) | 纯静态 `Taskfile.toml` schema：`cmd`/`cmds`、参数、插值、`deps`、严格性规则 |
+| [契约](docs/contract.md) | `__hire__` 两动词、discover JSON、`HIRE_ARGS` 形状、runtimes 配置、Python/Node/C++ 样板全文 |
+| [CLI 参考](docs/reference-cli.md) | 全部命令、旗标、退出码、taskfile 查找规则、config 键 |
+| [多语言 how-to](docs/howto-multi-language.md) | 一个目录混用多语言、加载顺序、冲突规则 |
+| [迁移 how-to](docs/howto-migrate.md) | 从 just / Make / go-task 转过来 |
+| [shell 与后台 how-to](docs/howto-shell-and-background.md) | 持久 shell 实例、导出模式、后台任务生命周期 |
+| [设计说明](docs/explain-design.md) | 为什么任务是真代码、为什么只有 Lua 内嵌、取舍与已知限制 |
 | [示例 taskfile](testdata/Taskfile.lua) | 覆盖主要形式的可运行样例 |
 
 ## 源码构建
@@ -208,7 +216,7 @@ internal/
 ├── argparse/              通用 --flag 解析、严格 schema 校验
 ├── shell/                 shell 解析（含 Windows Git Bash 探测）
 ├── bg/                    注册表、分离启动器、进程表、watch
-docs/                      lua.md、contract.md、toml.md
+docs/                      taskfile 参考 + 教程 / how-to / reference / explain
 testdata/Taskfile.lua      可运行示例
 integration/               端到端测试（go test -tags integration）
 .goreleaser.yaml           多平台发布配置
